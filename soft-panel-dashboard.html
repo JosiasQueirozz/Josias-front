@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soft Panel Dashboard - MAIX</title>
+<style>
+:root{
+  --bg-page:#e7e7e4;
+  --bg-shell:#ffffff;
+  --bg-card:#f5f5f2;
+  --bg-card-2:#ededea;
+  --bg-dark:#23262b;
+  --ink:#17181a;
+  --ink-soft:#6b6e73;
+  --ink-faint:#9a9da2;
+  --blue:#3d7bfa;
+  --blue-soft:#e3ecff;
+  --orange:#ff5a1f;
+  --orange-soft:#ffe7dc;
+  --green:#22b573;
+  --green-soft:#ddf5ea;
+  --yellow:#f5c451;
+  --r-shell:30px;
+  --r-card:22px;
+  --r-pill:999px;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);
+  font-family:"Inter",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--bg-page);color:var(--ink)}
+body{padding:24px;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}
+button{cursor:pointer;border:none;background:none;color:inherit}
+input{border:none;outline:none;background:none;color:inherit}
+.shell{max-width:1440px;margin:0 auto;background:var(--bg-shell);border-radius:var(--r-shell);box-shadow:var(--shadow);display:grid;grid-template-columns:76px 1fr;overflow:hidden}
+.rail{border-right:1px solid #efefec;display:flex;flex-direction:column;align-items:center;padding:22px 0;gap:14px}
+.logo,.app-btn,.ghost{width:42px;height:42px;border-radius:14px;display:grid;place-items:center}
+.logo{margin-bottom:26px}
+.app-btn{color:#fff;font-weight:700}
+.app-orange{background:var(--orange-soft);color:var(--orange);border:1.5px solid #ffd0bc}
+.app-blue{background:var(--blue)}
+.app-slate{background:var(--bg-dark)}
+.app-add{background:var(--bg-card);color:var(--ink-soft);font-size:22px}
+.ghost{color:var(--ink-soft)}
+.ghost:hover{background:var(--bg-card)}
+.rail .spacer{flex:1}
+.main{padding:22px 30px 30px;display:flex;flex-direction:column;gap:24px}
+.topbar{display:flex;align-items:center;gap:18px;padding-bottom:18px;border-bottom:1px solid #efefec}
+.user{display:flex;align-items:center;gap:12px}
+.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff}
+.avatar.ring{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--green)}
+.user b{display:block;font-size:15px}
+.user span{font-size:12.5px;color:var(--ink-soft)}
+.assistant{display:flex;align-items:center;gap:10px;padding-left:18px;border-left:1px solid #efefec;font-weight:600;font-size:15px}
+.assistant .mic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid #ecece9}
+.search{flex:1;max-width:380px;margin-left:auto;display:flex;align-items:center;gap:10px;background:var(--bg-card);padding:11px 18px;border-radius:var(--r-pill);color:var(--ink-faint)}
+.search input{flex:1}
+.round-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--bg-card);position:relative}
+.round-btn.primary{background:var(--blue);color:#fff}
+.round-btn .dot{position:absolute;top:9px;right:10px;width:7px;height:7px;border-radius:50%;background:var(--orange);border:1.5px solid #fff}
+.project-head{display:flex;align-items:flex-end;gap:24px}
+.kicker{font-size:14.5px;color:var(--ink-soft);margin-bottom:8px}
+.project-title{font-size:44px;font-weight:800;letter-spacing:-.035em;line-height:1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:7px 12px;border-radius:var(--r-pill)}
+.pill.orange{background:var(--orange-soft);color:var(--orange)}
+.pill.blue{background:var(--blue-soft);color:var(--blue)}
+.pill.green{background:var(--green-soft);color:var(--green)}
+.head-right{margin-left:auto;text-align:right}
+.head-right p{font-size:13px;color:var(--ink-soft);margin-bottom:12px}
+.head-right b{color:var(--ink)}
+.head-actions{display:flex;gap:12px;justify-content:flex-end;align-items:center}
+.avatar-stack{display:flex}
+.avatar-stack .avatar{width:38px;height:38px;font-size:12px;border:2.5px solid #fff;margin-left:-10px}
+.avatar-stack .avatar:first-child{margin-left:0}
+.avatar.more{background:var(--bg-card-2);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:var(--r-pill);border:1.5px solid #e4e4e1;background:#fff;font-size:14px;font-weight:600}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.body-grid{display:grid;grid-template-columns:235px 1fr;gap:24px}
+.side-nav{display:flex;flex-direction:column;gap:6px}
+.nav-label{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--ink-faint);text-transform:uppercase;margin:14px 0 8px;display:flex;align-items:center}
+.nav-label .plus{margin-left:auto;width:22px;height:22px;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:#fff}
+.nav-item{display:flex;align-items:center;gap:11px;padding:12px 15px;border-radius:15px;font-size:14px;font-weight:500;color:var(--ink-soft);text-align:left}
+.nav-item:hover{background:var(--bg-card)}
+.nav-item.active{background:var(--bg-dark);color:#fff;font-weight:600}
+.promo{margin-top:auto;background:var(--bg-card);border-radius:var(--r-card);padding:20px}
+.promo h4{font-size:16px;font-weight:700;line-height:1.3}
+.promo .sub{margin-top:8px;font-size:13px;color:var(--ink-soft)}
+.promo .subscribe{margin-top:12px;background:var(--blue);color:#fff;font-size:12.5px;font-weight:600;padding:9px 14px;border-radius:var(--r-pill)}
+.content{display:grid;grid-template-columns:1.45fr 1.15fr 1fr;grid-template-areas:"progress progress schedule" "stack event team" "labs labs labs";gap:20px}
+.card{background:var(--bg-card);border-radius:var(--r-card);padding:22px}
+.card-title{font-size:21px;font-weight:700;letter-spacing:-.025em}
+.progress{grid-area:progress}
+.row-head{display:flex;align-items:center;gap:12px}
+.row-head .pill{margin-left:auto}
+.progress-body{display:flex;gap:24px;margin-top:20px}
+.bars{flex:1.4;display:flex;align-items:flex-end;gap:18px;min-height:230px}
+.bar-group{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%}
+.bar-track{width:100%;flex:1;display:flex;align-items:flex-end;border-top:1.5px dashed #d8d8d4;padding-top:6px}
+.bar{width:100%;border-radius:12px;min-height:30px;background:var(--bg-dark)}
+.bar.blue{background:var(--blue)}
+.bar.orange{background:var(--orange)}
+.delta{font-size:12px;font-weight:600;color:var(--ink-soft)}
+.delta.up{color:var(--green)}
+.bar-group .label{font-size:12px;color:var(--ink-soft)}
+.progress-stat{flex:.9;background:#fff;border-radius:18px;padding:20px;display:flex;flex-direction:column;align-items:flex-end}
+.tag{font-size:11px;font-weight:700;background:var(--orange);color:#fff;padding:6px 12px;border-radius:var(--r-pill)}
+.big-number{font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:8px}
+.desc{font-size:13.5px;color:var(--ink-soft);text-align:right;line-height:1.45}
+.schedule{grid-area:schedule;display:flex;flex-direction:column;gap:16px}
+.schedule h3{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.schedule .pct{font-size:20px;font-weight:800}
+.schedule .pct small{display:block;font-size:12px;color:var(--ink-soft)}
+.mini-cal{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cell{border-radius:14px;min-height:52px;background:#fff;border:1px solid #ecece9;display:flex;align-items:flex-start;justify-content:flex-end;padding:8px 10px;font-size:13px;font-weight:600;color:var(--ink-soft)}
+.cell.active{background:var(--blue);border:none;color:#fff}
+.cell.event{grid-column:span 3;background:transparent;border:none;justify-content:flex-start;align-items:center;font-size:15px;font-weight:700;color:var(--ink)}
+.cell.soft{background:var(--bg-card-2);border:none}
+.stack{grid-area:stack;display:flex;flex-direction:column;gap:20px}
+.stat-card h4{font-size:17px;font-weight:700;line-height:1.25}
+.stat-line{display:flex;align-items:center;gap:12px;margin-top:12px}
+.stat-line .value{font-size:27px;font-weight:800}
+.stat-line .unit{font-size:13px;color:var(--ink-soft)}
+.dark-card{background:var(--bg-dark);color:#fff;border-radius:var(--r-card);padding:22px}
+.dark-card .badge{display:inline-flex;padding:5px 10px;border-radius:var(--r-pill);background:var(--blue);font-size:11px;font-weight:600}
+.dark-card h4{margin-top:14px;font-size:21px;font-weight:700;line-height:1.2}
+.dark-card .members{margin-top:12px;display:flex;align-items:center}
+.dark-card .members b{font-size:25px;font-weight:800}
+.dark-card .members span{margin-left:7px;color:#b9bcc1}
+.event{grid-area:event}
+.next-badge{display:inline-flex;padding:6px 12px;border-radius:var(--r-pill);background:var(--orange);color:#fff;font-size:11px;font-weight:700}
+.event h3{margin-top:10px;font-size:33px;font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.event-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.tile{background:#fff;border-radius:18px;padding:18px}
+.tile .lbl{font-size:14px;font-weight:600;color:var(--ink-soft)}
+.tile .val{margin-top:4px;font-size:21px;font-weight:800}
+.team{grid-area:team;display:flex;flex-direction:column;gap:16px}
+.team .search{max-width:none;margin:0;background:#fff;border:1px solid #ecece9}
+.member{display:flex;align-items:center;gap:12px}
+.member .avatar{width:42px;height:42px;font-size:13px}
+.member b{font-size:14px}
+.member span{font-size:12px;color:var(--ink-soft)}
+.member .actions{margin-left:auto;display:flex;gap:8px}
+.member .actions button{width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid #ecece9;display:grid;place-items:center;color:var(--ink-soft)}
+.labs{grid-area:labs}
+.labs-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.labs-top h2{font-size:28px;font-weight:800;letter-spacing:-.03em}
+.labs-top p{font-size:14px;color:var(--ink-soft);max-width:56ch;margin-top:8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{padding:10px 16px;border-radius:var(--r-pill);background:#fff;border:1px solid #e4e4e1;font-size:13px;font-weight:600;color:var(--ink-soft)}
+.tabs button.active{background:var(--bg-dark);border-color:var(--bg-dark);color:#fff}
+.panel{display:none;margin-top:22px}
+.panel.active{display:block}
+.soft-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.box{background:#fff;border:1px solid #ecece9;border-radius:18px;padding:18px}
+.box b{font-size:14px;color:var(--ink)}
+.box span{display:block;margin-top:4px;font-size:12px;color:var(--ink-soft)}
+.icon-badge{width:44px;height:44px;border-radius:14px;background:var(--bg-card);display:grid;place-items:center;margin-bottom:12px}
+.swatch{height:72px;border-radius:14px}
+.token-meta{display:flex;justify-content:space-between;gap:12px;margin-top:12px}
+.token-meta code{font-size:12px;color:var(--ink-faint)}
+.cards-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:16px}
+.mini-card{background:#fff;border:1px solid #ecece9;border-radius:18px;padding:18px}
+.mini-card .k{font-size:12px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.08em}
+.mini-card .big{font-size:34px;font-weight:800;letter-spacing:-.04em;margin-top:10px}
+.mini-card .meta{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.badge-mini{font-size:11px;font-weight:700;padding:6px 10px;border-radius:var(--r-pill)}
+.badge-mini.blue{background:var(--blue-soft);color:var(--blue)}
+.badge-mini.orange{background:var(--orange-soft);color:var(--orange)}
+.badge-mini.green{background:var(--green-soft);color:var(--green)}
+.mini-card.dark{background:var(--bg-dark);border-color:var(--bg-dark);color:#fff}
+.mini-card.dark .k,.mini-card.dark b,.mini-card.dark span{color:#fff}
+.mini-card.dark span{opacity:.72}
+.canvas-shell{display:grid;grid-template-columns:280px 1fr;gap:16px}
+.canvas-controls,.canvas-card{background:#fff;border:1px solid #ecece9;border-radius:18px;padding:18px}
+.canvas-controls{display:flex;flex-direction:column;gap:14px}
+.canvas-controls label{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:600}
+.canvas-controls output{font-size:12px;color:var(--ink-soft)}
+.canvas-controls input[type="range"]{width:100%}
+.canvas-stage{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.canvas-stage canvas{width:100%;background:var(--bg-card);border-radius:18px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--ink-soft)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:50%}
+@media (max-width:1240px){
+  .content{grid-template-columns:1fr 1fr;grid-template-areas:"progress progress" "schedule team" "stack event" "labs labs"}
+  .soft-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards-grid,.canvas-shell,.canvas-stage{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  body{padding:12px}
+  .shell{grid-template-columns:1fr}
+  .rail{flex-direction:row;border-right:none;border-bottom:1px solid #efefec;padding:14px}
+  .logo{margin-bottom:0}
+  .rail .spacer{display:none}
+  .body-grid{grid-template-columns:1fr}
+  .content{grid-template-columns:1fr;grid-template-areas:"progress" "schedule" "stack" "event" "team" "labs"}
+  .search{display:none}
+  .project-title{font-size:32px}
+  .soft-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="logo">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#17181A" stroke-width="2">
+        <ellipse cx="17" cy="17" rx="13" ry="9" transform="rotate(-20 17 17)"/>
+        <ellipse cx="17" cy="17" rx="13" ry="9" transform="rotate(20 17 17)"/>
+      </svg>
+    </div>
+    <button class="app-btn app-orange">M</button>
+    <button class="app-btn app-blue">A</button>
+    <button class="app-btn app-slate">X</button>
+    <button class="app-btn app-add">+</button>
+    <div class="spacer"></div>
+    <button class="ghost" aria-label="Config">⚙</button>
+    <button class="ghost" aria-label="Sair">↗</button>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="user">
+        <div class="avatar ring" style="background:#5b8def">JS</div>
+        <div><b>Olá, Josias</b><span>Template soft panel do projeto MAIX</span></div>
+      </div>
+      <div class="assistant"><span class="mic">AI</span> Assistente MAIX</div>
+      <label class="search"><span>⌕</span><input type="text" placeholder="Pesquisar bloco, cor ou ícone"></label>
+      <button class="round-btn" aria-label="Alertas"><span class="dot"></span>◌</button>
+      <button class="round-btn primary" aria-label="Novo">+</button>
+    </header>
+
+    <section class="project-head">
+      <div>
+        <p class="kicker">Template melhorado e convertido em laboratório do design system</p>
+        <h1 class="project-title">Soft Panel Dashboard <span class="pill orange">Template</span> <span class="pill blue">Kit visual</span> <span class="pill green">Projeto atual</span></h1>
+      </div>
+      <div class="head-right">
+        <p>Última atualização <b>agora mesmo</b></p>
+        <div class="head-actions">
+          <div class="avatar-stack">
+            <div class="avatar" style="background:#5b8def">AL</div>
+            <div class="avatar" style="background:#e58f65">MC</div>
+            <div class="avatar" style="background:#7bc0a3">RS</div>
+            <div class="avatar more">4+</div>
+          </div>
+          <button class="btn">Convidar</button>
+          <button class="btn blue" id="softDemoAction">Rodar demo</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="body-grid">
+      <nav class="side-nav">
+        <p class="nav-label">Visão</p>
+        <button class="nav-item active">Visão geral</button>
+        <button class="nav-item">Indicadores</button>
+        <button class="nav-item">Relatórios</button>
+        <button class="nav-item">Blocos</button>
+        <p class="nav-label">Laboratório <span class="plus">+</span></p>
+        <button class="nav-item">Ícones</button>
+        <button class="nav-item">Cores</button>
+        <button class="nav-item">Cards e canvas</button>
+        <div class="promo">
+          <h4>Esse template agora gera componentes para o projeto.</h4>
+          <p class="sub">Ícones, cores, canvas, cards e variações de layout na mesma base visual.</p>
+          <button class="subscribe">Explorar kit</button>
+        </div>
+      </nav>
+
+      <div class="content">
+        <section class="card progress">
+          <div class="row-head">
+            <h2 class="card-title">Progresso do template</h2>
+            <span class="pill blue">Em evolução</span>
+          </div>
+          <div class="progress-body">
+            <div class="bars">
+              <div class="bar-group"><span class="delta">+14%</span><div class="bar-track"><div class="bar" style="height:56%"></div></div><span class="label">Base</span></div>
+              <div class="bar-group"><span class="delta">+9%</span><div class="bar-track"><div class="bar" style="height:42%"></div></div><span class="label">Layout</span></div>
+              <div class="bar-group"><span class="delta up">+18%</span><div class="bar-track"><div class="bar blue" style="height:84%"></div></div><span class="label">Sistema</span></div>
+              <div class="bar-group"><span class="delta">+22%</span><div class="bar-track"><div class="bar orange" style="height:64%"></div></div><span class="label">Interações</span></div>
+            </div>
+            <div class="progress-stat">
+              <span class="tag">Sprint atual</span>
+              <span class="big-number">96</span>
+              <p class="desc">blocos prontos para reaproveitamento no projeto</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card schedule">
+          <div class="row-head"><h3>Agenda do mês</h3><span class="pill orange">Jul 2026</span></div>
+          <div class="pct">72%<small>da estrutura do template preenchida</small></div>
+          <div class="mini-cal">
+            <div class="cell active">12</div>
+            <div class="cell event">Revisão do soft panel</div>
+            <div class="cell soft"></div>
+            <div class="cell">13</div>
+            <div class="cell active">14</div>
+            <div class="cell soft"></div>
+            <div class="cell">18</div>
+            <div class="cell soft"></div>
+            <div class="cell">21</div>
+            <div class="cell active">24</div>
+            <div class="cell soft"></div>
+            <div class="cell">29</div>
+          </div>
+        </section>
+
+        <div class="stack">
+          <section class="card stat-card">
+            <h4>Blocos prontos para replicação</h4>
+            <div class="stat-line"><span class="value">18</span><span class="unit">módulos</span></div>
+          </section>
+          <section class="dark-card">
+            <span class="badge">Canvas</span>
+            <h4>Gráficos leves para uso offline</h4>
+            <div class="members"><b>3</b><span>variações</span></div>
+          </section>
+          <section class="card stat-card">
+            <h4>Ícones-base do template</h4>
+            <div class="stat-line"><span class="value">12</span><span class="unit">ícones</span></div>
+          </section>
+        </div>
+
+        <section class="card event">
+          <span class="next-badge">Próximo bloco</span>
+          <h3>Galeria de componentes</h3>
+          <div class="event-grid">
+            <div class="tile"><p class="lbl">Canvas</p><p class="val">3 visões</p></div>
+            <div class="tile"><p class="lbl">Cards</p><p class="val">6 tipos</p></div>
+          </div>
+        </section>
+
+        <section class="card team">
+          <h3 class="card-title">Equipe do template</h3>
+          <label class="search"><span>⌕</span><input type="text" placeholder="Buscar na equipe"></label>
+          <div class="member"><div class="avatar" style="background:#23262b">PE</div><div><b>Petrick Evaa</b><span>Ícones e navegação</span></div><div class="actions"><button>☎</button><button>✉</button></div></div>
+          <div class="member"><div class="avatar" style="background:#e58f65">TF</div><div><b>Tasya Farasya</b><span>Cards e tokens</span></div><div class="actions"><button>☎</button><button>✉</button></div></div>
+          <div class="member"><div class="avatar" style="background:#f2c94c;color:#17181a">IY</div><div><b>Immanuel Yosse</b><span>Canvas e gráficos</span></div><div class="actions"><button>☎</button><button>✉</button></div></div>
+        </section>
+
+        <section class="card labs">
+          <div class="labs-top">
+            <div>
+              <h2>Laboratório do template</h2>
+              <p>A partir deste soft panel, o projeto ganha exemplos reais de ícones, cores, cards e canvas no mesmo universo visual.</p>
+            </div>
+            <div class="tabs">
+              <button class="active" data-panel="icons">Ícones</button>
+              <button data-panel="colors">Cores</button>
+              <button data-panel="cards">Cards</button>
+              <button data-panel="canvas">Canvas</button>
+            </div>
+          </div>
+
+          <div class="panel active" id="panel-icons">
+            <div class="soft-grid">
+              <div class="box"><div class="icon-badge">⌁</div><b>Indicadores</b><span>Uso em dashboards, relatórios e tendências.</span></div>
+              <div class="box"><div class="icon-badge">▣</div><b>Canvas</b><span>Representa blocos gráficos e áreas desenhadas.</span></div>
+              <div class="box"><div class="icon-badge">◔</div><b>Cores</b><span>Comunica paleta, tokens e semânticos.</span></div>
+              <div class="box"><div class="icon-badge">☰</div><b>Blocos</b><span>Bom para kits, módulos e coleções do sistema.</span></div>
+              <div class="box"><div class="icon-badge">◎</div><b>Equipe</b><span>Avatares, donos e contexto de responsáveis.</span></div>
+              <div class="box"><div class="icon-badge">＋</div><b>Novo</b><span>Chamada principal para criação de registros.</span></div>
+              <div class="box"><div class="icon-badge">▤</div><b>Relatório</b><span>Resume documentação, resumo técnico e PDF.</span></div>
+              <div class="box"><div class="icon-badge">⚙</div><b>Configurar</b><span>Reservado para preferências e ajustes do módulo.</span></div>
+            </div>
+          </div>
+
+          <div class="panel" id="panel-colors">
+            <div class="soft-grid">
+              <div class="box"><div class="swatch" style="background:var(--bg-shell)"></div><div class="token-meta"><div><b>Shell</b><span>Superfície principal</span></div><code>#FFFFFF</code></div></div>
+              <div class="box"><div class="swatch" style="background:var(--bg-card)"></div><div class="token-meta"><div><b>Card</b><span>Fundo padrão</span></div><code>#F5F5F2</code></div></div>
+              <div class="box"><div class="swatch" style="background:var(--bg-dark)"></div><div class="token-meta"><div><b>Dark accent</b><span>Contraste raro</span></div><code>#23262B</code></div></div>
+              <div class="box"><div class="swatch" style="background:var(--blue)"></div><div class="token-meta"><div><b>Blue</b><span>CTA e foco</span></div><code>#3D7BFA</code></div></div>
+              <div class="box"><div class="swatch" style="background:var(--blue-soft)"></div><div class="token-meta"><div><b>Blue soft</b><span>Estado leve</span></div><code>#E3ECFF</code></div></div>
+              <div class="box"><div class="swatch" style="background:var(--orange)"></div><div class="token-meta"><div><b>Orange</b><span>Acento pontual</span></div><code>#FF5A1F</code></div></div>
+              <div class="box"><div class="swatch" style="background:var(--green)"></div><div class="token-meta"><div><b>Green</b><span>Melhoria positiva</span></div><code>#22B573</code></div></div>
+              <div class="box"><div class="swatch" style="background:linear-gradient(135deg,var(--blue-soft),var(--orange-soft))"></div><div class="token-meta"><div><b>Mix</b><span>Hero do template</span></div><code>gradient</code></div></div>
+            </div>
+          </div>
+
+          <div class="panel" id="panel-cards">
+            <div class="cards-grid">
+              <div class="mini-card"><span class="k">KPI</span><div class="big">91,2%</div><div class="meta"><span>OEE do bloco</span><span class="badge-mini green">+2,1%</span></div></div>
+              <div class="mini-card"><span class="k">Alerta</span><b style="display:block;margin-top:10px">L4 acima do limite</b><span>Use este card para risco, incidentes e filas críticas.</span><div class="meta"><span class="badge-mini orange">Atenção</span><span>Ver detalhe</span></div></div>
+              <div class="mini-card dark"><span class="k">Insight</span><b style="display:block;margin-top:10px">Pico após 14h no turno B</b><span>Bloco escuro reservado para contraste raro.</span><div class="meta"><span class="badge-mini blue">IA</span><span>Aplicar</span></div></div>
+            </div>
+          </div>
+
+          <div class="panel" id="panel-canvas">
+            <div class="canvas-shell">
+              <div class="canvas-controls">
+                <div>
+                  <label for="softRange">Intensidade <output id="softRangeOut">72</output></label>
+                  <input id="softRange" type="range" min="30" max="100" value="72">
+                </div>
+                <div>
+                  <label for="softMix">Mistura do azul <output id="softMixOut">58</output></label>
+                  <input id="softMix" type="range" min="30" max="90" value="58">
+                </div>
+                <button class="btn blue" id="redrawCanvas">Redesenhar gráfico</button>
+              </div>
+              <div class="canvas-card">
+                <div class="canvas-stage">
+                  <canvas id="softBars" height="240"></canvas>
+                  <canvas id="softDonut" height="240"></canvas>
+                </div>
+                <div class="legend">
+                  <span><i style="background:var(--blue)"></i>principal</span>
+                  <span><i style="background:var(--orange)"></i>destaque</span>
+                  <span><i style="background:var(--bg-dark)"></i>base</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const tabButtons = document.querySelectorAll("[data-panel]");
+  const panels = document.querySelectorAll(".panel");
+  tabButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      tabButtons.forEach((item) => item.classList.remove("active"));
+      panels.forEach((panel) => panel.classList.remove("active"));
+      button.classList.add("active");
+      document.getElementById(`panel-${button.dataset.panel}`).classList.add("active");
+    });
+  });
+
+  const range = document.getElementById("softRange");
+  const mix = document.getElementById("softMix");
+  const rangeOut = document.getElementById("softRangeOut");
+  const mixOut = document.getElementById("softMixOut");
+  const redraw = document.getElementById("redrawCanvas");
+
+  function drawBars() {
+    const canvas = document.getElementById("softBars");
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width = canvas.clientWidth;
+    const h = canvas.height = canvas.clientHeight;
+    const base = Number(range.value);
+    const blueMix = Number(mix.value);
+    const values = [base * 0.55, base * 0.38, base * 0.82, base * 0.63, base * 0.47];
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#f5f5f2";
+    ctx.fillRect(0, 0, w, h);
+    const gap = 18;
+    const bw = (w - 60 - (gap * (values.length - 1))) / values.length;
+    values.forEach((value, index) => {
+      const x = 30 + index * (bw + gap);
+      const y = h - 28 - value * 1.9;
+      ctx.fillStyle = index === 2 ? "#ff5a1f" : index === 1 ? `hsl(218 ${blueMix}% 58%)` : "#23262b";
+      ctx.beginPath();
+      ctx.roundRect(x, y, bw, value * 1.9, 12);
+      ctx.fill();
+    });
+  }
+
+  function drawDonut() {
+    const canvas = document.getElementById("softDonut");
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width = canvas.clientWidth;
+    const h = canvas.height = canvas.clientHeight;
+    const value = Number(range.value) / 100;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#f5f5f2";
+    ctx.fillRect(0, 0, w, h);
+    const cx = w / 2;
+    const cy = h / 2;
+    const r = Math.min(w, h) * 0.28;
+    ctx.lineWidth = 20;
+    ctx.strokeStyle = "#e3ecff";
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.strokeStyle = "#3d7bfa";
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + value * Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = "#17181a";
+    ctx.font = "700 34px Inter, Arial";
+    ctx.textAlign = "center";
+    ctx.fillText(`${Math.round(value * 100)}%`, cx, cy + 12);
+  }
+
+  function redrawAll() {
+    rangeOut.textContent = range.value;
+    mixOut.textContent = mix.value;
+    drawBars();
+    drawDonut();
+  }
+
+  range.addEventListener("input", redrawAll);
+  mix.addEventListener("input", redrawAll);
+  redraw.addEventListener("click", redrawAll);
+  document.getElementById("softDemoAction").addEventListener("click", () => {
+    range.value = 88;
+    mix.value = 66;
+    redrawAll();
+  });
+  window.addEventListener("resize", redrawAll);
+  redrawAll();
+</script>
+</body>
+</html>

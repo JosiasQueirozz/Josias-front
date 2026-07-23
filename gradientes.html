@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gradientes · MAIX</title>
+<link rel="stylesheet" href="../00-base/kit.css">
+<style>
+  .grad-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--sp-4)}
+  .grad{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+  .grad .fill{height:120px;position:relative}
+  .grad .info{padding:var(--sp-3) var(--sp-4)}
+  .grad .info b{display:block;color:var(--text);font-size:var(--fs-sm);font-weight:600;margin-bottom:6px}
+  .grad .info code{display:block;background:var(--surface-2);border:1px solid var(--border);
+    padding:8px 10px;border-radius:8px;font-size:11px;color:var(--text-2);line-height:1.45;white-space:pre-wrap}
+  /* aplicação real: hero de exemplo */
+  .hero-ex{border-radius:var(--radius-lg);padding:var(--sp-8);border:1px solid #bfdbfe;
+    background:linear-gradient(135deg,#eff6ff 0%,#e0f2fe 50%,#f0fdfa 100%)}
+  .hero-ex .eyebrow{color:var(--primary)}
+  .hero-ex h3{color:var(--text);font-size:var(--fs-xl);font-weight:700;letter-spacing:-.02em;margin:6px 0}
+  .hero-ex p{color:var(--text-2);max-width:46ch}
+  .hero-ex .btn{margin-top:var(--sp-4)}
+  .accent-bar{height:6px;border-radius:999px;margin-bottom:var(--sp-4)}
+  .gbtn{height:40px;padding:0 18px;border-radius:var(--radius);border:none;color:#fff;font-weight:600;font-size:var(--fs-sm)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="mark"><svg class="icon"><use href="#i-layers"/></svg></span>MAIX<small>Mobile AI eXperience</small></a>
+  <div class="sep"></div><span class="page">Gradientes</span>
+  <a class="back" href="../index.html"><svg class="icon"><use href="#i-back"/></svg> Biblioteca</a>
+</header>
+
+<div class="wrap">
+  <div class="lede"><div class="eyebrow">Fundação</div>
+    <h1>Gradientes</h1>
+    <p>Suaves e claros — quase brancos. Servem para dar leveza a um hero ou destacar um acento,
+       nunca para gritar. Sem roxo, sem neon, sem glow.</p></div>
+
+  <section class="section">
+    <header><h2>Aplicado num hero</h2><p>É assim que um gradiente de superfície deve aparecer: base clara, texto legível, cor sutil.</p></header>
+    <div class="demo">
+      <div class="hero-ex">
+        <div class="eyebrow" style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Painel de qualidade</div>
+        <h3>Visão da produção em tempo real</h3>
+        <p>O gradiente dá profundidade sem competir com o conteúdo. A leitura continua sendo o herói.</p>
+        <button class="btn btn-primary">Abrir painel</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <header><h2>Superfícies</h2><p>Para fundos de hero, cabeçalhos de card e seções. Baixa saturação, sempre claros.</p></header>
+    <div class="demo"><div class="grad-grid" id="surf"></div></div>
+  </section>
+
+  <section class="section">
+    <header><h2>Acentos</h2><p>Em botões e barras de destaque — com parcimônia. O gradiente aqui é sutil, só um respiro de profundidade.</p></header>
+    <div class="demo">
+      <div class="accent-bar" style="background:linear-gradient(90deg,#2563eb,#0891b2)"></div>
+      <div class="row">
+        <button class="gbtn" style="background:linear-gradient(180deg,#3b82f6,#2563eb)">Primário</button>
+        <button class="gbtn" style="background:linear-gradient(180deg,#f97316,#ea580c)">Acento</button>
+        <button class="gbtn" style="background:linear-gradient(180deg,#22c55e,#16a34a)">Sucesso</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const SURF = [
+    ["Azul sereno","linear-gradient(135deg,#eff6ff,#dbeafe)"],
+    ["Aurora fria","linear-gradient(135deg,#eff6ff,#e0f2fe,#f0fdfa)"],
+    ["Nascente quente","linear-gradient(135deg,#fff7ed,#ffedd5,#fef3c7)"],
+    ["Névoa neutra","linear-gradient(180deg,#ffffff,#f1f5f9)"],
+    ["Verde suave","linear-gradient(135deg,#f0fdf4,#dcfce7)"],
+    ["Brilho de topo","linear-gradient(180deg,#f8fafc,#ffffff 40%)"],
+  ];
+  document.getElementById('surf').innerHTML = SURF.map(([n,g])=>`
+    <div class="grad">
+      <div class="fill" style="background:${g}"></div>
+      <div class="info"><b>${n}</b><code>background:\n  ${g};</code></div>
+    </div>`).join('');
+</script>
+</body>
+</html>

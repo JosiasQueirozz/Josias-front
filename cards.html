@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cards · MAIX</title>
+<link rel="stylesheet" href="../00-base/kit.css">
+<style>
+  .stat .top{display:flex;align-items:center;justify-content:space-between}
+  .stat .k{font-size:var(--fs-sm);font-weight:500;color:var(--text-2)}
+  .stat .badge{width:34px;height:34px;border-radius:var(--radius);display:grid;place-items:center}
+  .tint-blue{background:var(--primary-weak);color:var(--primary)}
+  .tint-orange{background:var(--accent-weak);color:var(--accent)}
+  .tint-green{background:var(--success-weak);color:var(--success)}
+  .stat .v{font-size:var(--fs-2xl);color:var(--text);font-weight:700;letter-spacing:-.02em;margin-top:var(--sp-3);line-height:1}
+  .stat .foot{display:flex;align-items:center;justify-content:space-between;margin-top:var(--sp-3)}
+  .delta{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-xs);font-weight:600}
+  .delta .icon{width:14px;stroke-width:2.25}
+  .up{color:var(--success)}.down{color:var(--danger)}
+  .list-item{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-3) 0;border-bottom:1px solid var(--border)}
+  .list-item:last-child{border-bottom:none}
+  .list-item .av{width:32px;height:32px;border-radius:8px;background:var(--surface-2);display:grid;place-items:center;color:var(--text-2)}
+  .list-item .t{flex:1}
+  .list-item .t b{display:block;color:var(--text);font-size:var(--fs-sm);font-weight:600}
+  .list-item .t span{font-size:var(--fs-xs);color:var(--text-3)}
+  .media{height:120px;background:linear-gradient(135deg,#eff6ff,#e0f2fe);display:grid;place-items:center;color:var(--primary);border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+  .media .icon{width:34px}
+  .card-actions{display:flex;gap:var(--sp-2);padding:var(--sp-4) var(--sp-5);border-top:1px solid var(--border)}
+  .insight .tag{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-xs);
+    font-weight:600;color:var(--primary-strong);background:var(--primary-weak);padding:4px 10px;border-radius:999px}
+  .insight .tag .icon{width:14px}
+  .empty{text-align:center;padding:var(--sp-8) var(--sp-5)}
+  .empty .ic{width:48px;height:48px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center;color:var(--text-3);margin:0 auto var(--sp-4)}
+  .empty b{display:block;color:var(--text);margin-bottom:4px}
+  .empty p{font-size:var(--fs-sm);color:var(--text-3);margin-bottom:var(--sp-4)}
+  .spark{width:100%;height:36px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M7 7l10 10M17 9v8H9"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 5V3M12 21v-2M5 12H3M21 12h-2M6.3 6.3 4.9 4.9M19.1 19.1l-1.4-1.4M17.7 6.3l1.4-1.4M4.9 19.1l1.4-1.4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 12h5l2 3h4l2-3h5"/><path d="M5 5h14l2 7v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6l2-7Z"/></symbol>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="mark"><svg class="icon"><use href="#i-layers"/></svg></span>MAIX<small>Mobile AI eXperience</small></a>
+  <div class="sep"></div><span class="page">Cards</span>
+  <a class="back" href="../index.html"><svg class="icon"><use href="#i-back"/></svg> Biblioteca</a>
+</header>
+
+<div class="wrap">
+  <div class="lede"><div class="eyebrow">Componentes</div>
+    <h1>Cards</h1>
+    <p>O bloco de construção do painel. Todos partem do mesmo <code>.card</code> — muda o conteúdo,
+       não a moldura.</p></div>
+
+  <section class="section">
+    <header><h2>Variações</h2><p>KPI, ações, lista, mídia, insight de IA e estado vazio.</p></header>
+    <div class="demo">
+      <div class="cols">
+
+        <!-- KPI -->
+        <div class="card card-pad stat">
+          <div class="top"><span class="k">Unidades hoje</span><span class="badge tint-blue"><svg class="icon"><use href="#i-box"/></svg></span></div>
+          <div class="v">48.210</div>
+          <div class="foot"><span class="delta up"><svg class="icon"><use href="#i-up"/></svg> 6,4%</span>
+            <svg class="spark" viewBox="0 0 120 36" preserveAspectRatio="none"><polyline fill="none" stroke="#2563eb" stroke-width="2" points="0,28 20,24 40,26 60,16 80,18 100,8 120,10"/></svg></div>
+        </div>
+
+        <!-- KPI negativo -->
+        <div class="card card-pad stat">
+          <div class="top"><span class="k">Retrabalho</span><span class="badge tint-orange"><svg class="icon"><use href="#i-spark"/></svg></span></div>
+          <div class="v">1,8%</div>
+          <div class="foot"><span class="delta down"><svg class="icon"><use href="#i-up"/></svg> 0,3% vs. meta</span>
+            <svg class="spark" viewBox="0 0 120 36" preserveAspectRatio="none"><polyline fill="none" stroke="#ea580c" stroke-width="2" points="0,20 20,22 40,18 60,24 80,22 100,28 120,26"/></svg></div>
+        </div>
+
+        <!-- Card com ações -->
+        <div class="card">
+          <div class="card-head"><h3>Linha 4</h3><span class="pill err dot">Atenção</span></div>
+          <div class="card-pad" style="padding-top:var(--sp-4)"><p style="font-size:var(--fs-sm)">Solda fria acima do limite após a troca de turno. 41 defeitos nas últimas 2h.</p></div>
+          <div class="card-actions"><button class="btn btn-primary btn-sm">Investigar</button><button class="btn btn-ghost btn-sm">Adiar</button></div>
+        </div>
+
+        <!-- Card de lista -->
+        <div class="card">
+          <div class="card-head"><h3>Responsáveis</h3><button class="btn btn-ghost btn-sm">Ver todos</button></div>
+          <div class="card-pad" style="padding-top:var(--sp-2)">
+            <div class="list-item"><span class="av"><svg class="icon"><use href="#i-user"/></svg></span><span class="t"><b>Turno A</b><span>Montagem · L1–L3</span></span><span class="pill ok dot">Ativo</span></div>
+            <div class="list-item"><span class="av"><svg class="icon"><use href="#i-user"/></svg></span><span class="t"><b>Turno B</b><span>Montagem · L4–L7</span></span><span class="pill warn dot">Pausa</span></div>
+          </div>
+        </div>
+
+        <!-- Card de mídia -->
+        <div class="card">
+          <div class="media"><svg class="icon"><use href="#i-box"/></svg></div>
+          <div class="card-pad"><h3 style="color:var(--text);font-size:var(--fs-md);font-weight:600;margin-bottom:4px">Galaxy A — carcaça</h3>
+            <p style="font-size:var(--fs-sm)">Lote #OP-8842 · 2.400 unidades inspecionadas.</p></div>
+        </div>
+
+        <!-- Card de insight (IA) -->
+        <div class="card card-pad insight" style="display:flex;flex-direction:column;gap:var(--sp-3)">
+          <span class="tag"><svg class="icon"><use href="#i-spark"/></svg> Insight</span>
+          <h3 style="color:var(--text);font-size:var(--fs-base);font-weight:600">Padrão às terças</h3>
+          <p style="font-size:var(--fs-sm)">O pico da L4 se repete às terças, após as 14h. Sugere revisar o setup do turno B.</p>
+          <div class="row" style="margin-top:auto"><button class="btn btn-subtle btn-sm">Ver evidência</button></div>
+        </div>
+
+        <!-- Estado vazio -->
+        <div class="card empty">
+          <div class="ic"><svg class="icon"><use href="#i-inbox"/></svg></div>
+          <b>Sem alertas abertos</b>
+          <p>Tudo dentro da meta nas últimas 6 horas.</p>
+          <button class="btn btn-outline btn-sm">Atualizar</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

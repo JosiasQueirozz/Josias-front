@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tabelas · MAIX</title>
+<link rel="stylesheet" href="../00-base/kit.css">
+<style>
+  .tbl-card{overflow:hidden}
+  .toolbar{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-4) var(--sp-5);border-bottom:1px solid var(--border)}
+  .toolbar .search{position:relative;flex:1;max-width:300px}
+  .toolbar .search .icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;color:var(--text-3)}
+  .toolbar .search .field{padding-left:34px;height:34px}
+  .toolbar .spacer{flex:1}
+  .table-wrap{overflow:auto}
+  .rowbtn{width:30px;height:30px;border-radius:8px;border:1px solid transparent;background:none;color:var(--text-3);display:inline-grid;place-items:center}
+  .rowbtn:hover{background:var(--surface-2);color:var(--text)}
+  .rowbtn .icon{width:16px}
+  .chk{width:16px;height:16px;border:1.5px solid var(--border-strong);border-radius:5px;display:inline-grid;place-items:center;cursor:pointer;background:var(--surface)}
+  .chk.on{background:var(--primary);border-color:var(--primary);color:#fff}
+  .chk .icon{width:12px;stroke-width:3;opacity:0}
+  .chk.on .icon{opacity:1}
+  .dense td,.dense th{padding-top:6px!important;padding-bottom:6px!important}
+  .pager{display:flex;align-items:center;justify-content:space-between;padding:var(--sp-3) var(--sp-5);border-top:1px solid var(--border);font-size:var(--fs-sm);color:var(--text-3)}
+  .pager .pages{display:flex;gap:4px}
+  .pager .pages button{width:32px;height:32px;border:1px solid var(--border);background:var(--surface);border-radius:8px;font-size:var(--fs-sm);font-weight:600;color:var(--text-2)}
+  .pager .pages button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+  .sortable{cursor:pointer;user-select:none}
+  .sortable .icon{width:12px;vertical-align:-1px;margin-left:2px;color:var(--text-3)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4L3 5Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="mark"><svg class="icon"><use href="#i-layers"/></svg></span>MAIX<small>Mobile AI eXperience</small></a>
+  <div class="sep"></div><span class="page">Tabelas</span>
+  <a class="back" href="../index.html"><svg class="icon"><use href="#i-back"/></svg> Biblioteca</a>
+</header>
+
+<div class="wrap">
+  <div class="lede"><div class="eyebrow">Componentes</div>
+    <h1>Tabelas</h1>
+    <p>Onde o dado mora. Alinhamento à esquerda para texto, números tabulares à direita, status como
+       pill discreta. Nada de zebra colorida.</p></div>
+
+  <section class="section">
+    <header><h2>Com barra de ferramentas e status</h2><p>Busca, filtro e cabeçalho ordenável.</p></header>
+    <div class="demo" style="padding:0">
+      <div class="card tbl-card" style="border:none;box-shadow:none">
+        <div class="toolbar">
+          <div class="search"><svg class="icon"><use href="#i-search"/></svg><input class="field" placeholder="Buscar ordem…"></div>
+          <button class="btn btn-outline btn-sm"><svg class="icon"><use href="#i-filter"/></svg> Filtrar</button>
+          <div class="spacer"></div>
+          <button class="btn btn-primary btn-sm"><svg class="icon"><use href="#i-plus"/></svg> Nova ordem</button>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr>
+              <th class="sortable">Ordem <svg class="icon"><use href="#i-sort"/></svg></th>
+              <th>Produto</th><th>Linha</th><th style="text-align:right">Unidades</th>
+              <th style="text-align:right">Defeitos</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td class="strong">#OP-8842</td><td>Galaxy A — carcaça</td><td>L3</td><td class="num" style="text-align:right">2.400</td><td class="num" style="text-align:right">6</td><td><span class="pill ok dot">Aprovado</span></td></tr>
+              <tr><td class="strong">#OP-8841</td><td>Galaxy A — display</td><td>L4</td><td class="num" style="text-align:right">2.400</td><td class="num" style="text-align:right">41</td><td><span class="pill err dot">Reprovado</span></td></tr>
+              <tr><td class="strong">#OP-8840</td><td>Galaxy M — placa</td><td>L2</td><td class="num" style="text-align:right">1.800</td><td class="num" style="text-align:right">19</td><td><span class="pill warn dot">Em revisão</span></td></tr>
+              <tr><td class="strong">#OP-8839</td><td>Galaxy M — bateria</td><td>L6</td><td class="num" style="text-align:right">3.100</td><td class="num" style="text-align:right">4</td><td><span class="pill ok dot">Aprovado</span></td></tr>
+              <tr><td class="strong">#OP-8838</td><td>Galaxy A — câmera</td><td>L1</td><td class="num" style="text-align:right">2.000</td><td class="num" style="text-align:right">12</td><td><span class="pill info dot">Inspecionando</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <header><h2>Densa</h2><p>Para muitos registros: linhas baixas, mesma legibilidade.</p></header>
+    <div class="demo" style="padding:0">
+      <div class="table-wrap">
+        <table class="table dense">
+          <thead><tr><th>Código</th><th>Descrição</th><th style="text-align:right">Qtd.</th><th style="text-align:right">PPM</th></tr></thead>
+          <tbody>
+            <tr><td class="strong">DF-01</td><td>Solda fria</td><td class="num" style="text-align:right">128</td><td class="num" style="text-align:right">312</td></tr>
+            <tr><td class="strong">DF-02</td><td>Risco na carcaça</td><td class="num" style="text-align:right">96</td><td class="num" style="text-align:right">234</td></tr>
+            <tr><td class="strong">DF-03</td><td>Pixel morto</td><td class="num" style="text-align:right">54</td><td class="num" style="text-align:right">131</td></tr>
+            <tr><td class="strong">DF-04</td><td>Folga de conector</td><td class="num" style="text-align:right">31</td><td class="num" style="text-align:right">75</td></tr>
+            <tr><td class="strong">DF-05</td><td>Bateria fora de faixa</td><td class="num" style="text-align:right">12</td><td class="num" style="text-align:right">29</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <header><h2>Com seleção, ações e paginação</h2><p>Checkbox por linha, menu de ações e rodapé de páginas.</p></header>
+    <div class="demo" style="padding:0">
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr>
+            <th style="width:40px"><span class="chk" onclick="this.classList.toggle('on')"><svg class="icon"><use href="#i-check"/></svg></span></th>
+            <th>Operador</th><th>Área</th><th>Turno</th><th style="width:48px"></th></tr></thead>
+          <tbody id="selbody"></tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <span>Mostrando 1–5 de 42</span>
+        <div class="pages"><button>‹</button><button class="on">1</button><button>2</button><button>3</button><button>›</button></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const ROWS = [
+    ["Ana R.","Montagem","A"],["Bruno L.","Inspeção","A"],["Carla M.","Solda","B"],
+    ["Diego S.","Montagem","B"],["Eva P.","Qualidade","A"],
+  ];
+  document.getElementById('selbody').innerHTML = ROWS.map(([n,a,t])=>`
+    <tr>
+      <td><span class="chk" onclick="this.classList.toggle('on')"><svg class="icon"><use href="#i-check"/></svg></span></td>
+      <td class="strong">${n}</td><td>${a}</td><td>${t}</td>
+      <td><button class="rowbtn"><svg class="icon"><use href="#i-dots"/></svg></button></td>
+    </tr>`).join('');
+</script>
+</body>
+</html>

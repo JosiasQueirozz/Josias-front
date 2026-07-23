@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Botões · MAIX</title>
+<link rel="stylesheet" href="../00-base/kit.css">
+<style>
+  .spinner{width:15px;height:15px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .switch{width:40px;height:24px;border-radius:999px;background:var(--border-strong);position:relative;
+    cursor:pointer;transition:background .15s;border:none;flex:0 0 auto}
+  .switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:999px;
+    background:#fff;box-shadow:var(--shadow-sm);transition:left .15s}
+  .switch.on{background:var(--primary)} .switch.on::after{left:19px}
+  .toggle-row{display:flex;align-items:center;gap:var(--sp-3)}
+  .toggle-row span{font-size:var(--fs-sm);color:var(--text)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 5V3M12 21v-2M5 12H3M21 12h-2M6.3 6.3 4.9 4.9M19.1 19.1l-1.4-1.4M17.7 6.3l1.4-1.4M4.9 19.1l1.4-1.4"/></symbol>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="mark"><svg class="icon"><use href="#i-layers"/></svg></span>MAIX<small>Mobile AI eXperience</small></a>
+  <div class="sep"></div><span class="page">Botões</span>
+  <a class="back" href="../index.html"><svg class="icon"><use href="#i-back"/></svg> Biblioteca</a>
+</header>
+
+<div class="wrap">
+  <div class="lede"><div class="eyebrow">Componentes</div>
+    <h1>Botões</h1>
+    <p>Um primário por tela — o resto é secundário, outline ou ghost. O rótulo diz exatamente o que acontece:
+       "Salvar", não "Enviar".</p></div>
+
+  <section class="section">
+    <header><h2>Variações</h2><p>Hierarquia por peso visual, não por cor gritante.</p></header>
+    <div class="demo">
+      <div class="row">
+        <button class="btn btn-primary">Primário</button>
+        <button class="btn btn-secondary">Secundário</button>
+        <button class="btn btn-outline">Outline</button>
+        <button class="btn btn-subtle">Sutil</button>
+        <button class="btn btn-ghost">Ghost</button>
+        <button class="btn btn-accent">Acento</button>
+        <button class="btn btn-danger">Perigo</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <header><h2>Tamanhos</h2><p>Três alturas cobrem quase tudo.</p></header>
+    <div class="demo"><div class="row">
+      <button class="btn btn-primary btn-sm">Pequeno</button>
+      <button class="btn btn-primary">Médio</button>
+      <button class="btn btn-primary btn-lg">Grande</button>
+    </div></div>
+  </section>
+
+  <section class="section">
+    <header><h2>Com ícone e só ícone</h2><p>Ícone à esquerda do rótulo; ícone sozinho para ações compactas.</p></header>
+    <div class="demo"><div class="row">
+      <button class="btn btn-primary"><svg class="icon"><use href="#i-plus"/></svg> Nova análise</button>
+      <button class="btn btn-outline"><svg class="icon"><use href="#i-download"/></svg> Exportar</button>
+      <button class="btn btn-outline btn-icon" aria-label="Configurações"><svg class="icon"><use href="#i-gear"/></svg></button>
+      <button class="btn btn-ghost btn-icon" aria-label="Excluir"><svg class="icon"><use href="#i-trash"/></svg></button>
+    </div></div>
+  </section>
+
+  <section class="section">
+    <header><h2>Estados</h2><p>Carregando e desabilitado.</p></header>
+    <div class="demo"><div class="row">
+      <button class="btn btn-primary"><span class="spinner"></span> Salvando…</button>
+      <button class="btn btn-primary" disabled>Indisponível</button>
+      <button class="btn btn-outline" disabled>Indisponível</button>
+    </div></div>
+  </section>
+
+  <section class="section">
+    <header><h2>Grupo e segmented</h2><p>Grupo para ações relacionadas; segmented para alternar visão.</p></header>
+    <div class="demo"><div class="row" style="gap:var(--sp-6)">
+      <div class="btn-group"><button class="btn">Dia</button><button class="btn">Semana</button><button class="btn">Mês</button></div>
+      <div class="segmented" id="seg"><button class="on">Tabela</button><button>Gráfico</button><button>Mapa</button></div>
+    </div></div>
+  </section>
+
+  <section class="section">
+    <header><h2>Toggle</h2><p>Para ligar/desligar uma opção.</p></header>
+    <div class="demo"><div class="row" style="gap:var(--sp-8)">
+      <div class="toggle-row"><button class="switch on" onclick="this.classList.toggle('on')" aria-label="Alternar"></button><span>Notificações por e-mail</span></div>
+      <div class="toggle-row"><button class="switch" onclick="this.classList.toggle('on')" aria-label="Alternar"></button><span>Atualização automática</span></div>
+    </div></div>
+  </section>
+</div>
+
+<script>
+  const seg=document.getElementById('seg');
+  seg.addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){
+    [...seg.children].forEach(b=>b.classList.remove('on'));e.target.classList.add('on');}});
+</script>
+</body>
+</html>

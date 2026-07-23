@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canvas · MAIX</title>
+<link rel="stylesheet" href="../00-base/kit.css">
+<style>
+  .canvas-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4)}
+  .cv-card{padding:var(--sp-5)}
+  .cv-card h3{font-size:var(--fs-md);color:var(--text);font-weight:600}
+  .cv-card p{font-size:var(--fs-xs);color:var(--text-3);margin-bottom:var(--sp-4)}
+  canvas{width:100%;display:block}
+  .gauge-wrap{display:flex;align-items:center;gap:var(--sp-5)}
+  .gauge-wrap .n{font-size:var(--fs-2xl);color:var(--text);font-weight:700;letter-spacing:-.02em}
+  .gauge-wrap .n small{display:block;font-size:var(--fs-sm);color:var(--text-3);font-weight:500;letter-spacing:0}
+  .spark-row{display:flex;align-items:center;justify-content:space-between}
+  .spark-row .v{font-size:var(--fs-xl);color:var(--text);font-weight:700}
+  @media (max-width:640px){.canvas-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="mark"><svg class="icon"><use href="#i-layers"/></svg></span>MAIX<small>Mobile AI eXperience</small></a>
+  <div class="sep"></div><span class="page">Canvas</span>
+  <a class="back" href="../index.html"><svg class="icon"><use href="#i-back"/></svg> Biblioteca</a>
+</header>
+
+<div class="wrap">
+  <div class="lede"><div class="eyebrow">Componentes</div>
+    <h1>Canvas</h1>
+    <p>Gráficos desenhados à mão em <code>&lt;canvas&gt;</code>, sem nenhuma biblioteca — usando as cores dos tokens.
+       Perfeito para rodar offline. Para gráficos ricos, a página de charts usa Chart.js com o mesmo tema.</p></div>
+
+  <section class="section">
+    <header><h2>Exemplos</h2><p>Linha, barras, sparkline e medidor — todos em JS puro.</p></header>
+    <div class="demo">
+      <div class="canvas-grid">
+        <div class="card cv-card"><h3>Defeitos por dia</h3><p>Últimos 12 dias</p><canvas id="line" height="200"></canvas></div>
+        <div class="card cv-card"><h3>Defeitos por linha</h3><p>L1–L7 · pico em laranja</p><canvas id="bars" height="200"></canvas></div>
+        <div class="card cv-card"><h3>OEE</h3><p>Disponibilidade geral</p>
+          <div class="gauge-wrap"><canvas id="gauge" width="120" height="120" style="width:120px;flex:0 0 auto"></canvas>
+            <div class="n">91,2%<small>meta 90%</small></div></div></div>
+        <div class="card cv-card"><h3>Produção</h3><p>Tendência da semana</p>
+          <div class="spark-row"><span class="v">48.210</span><canvas id="spark" height="48" style="width:160px;flex:0 0 auto"></canvas></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const C = {primary:'#2563eb', accent:'#ea580c', grid:'#e2e8f0', text3:'#94a3b8', primWeak:'rgba(37,99,235,.10)'};
+
+// setup high-DPI
+function ctxOf(id){
+  const cv=document.getElementById(id), dpr=window.devicePixelRatio||1;
+  const r=cv.getBoundingClientRect();
+  const w=r.width||cv.width, h=cv.height;
+  cv.width=w*dpr; cv.height=h*dpr;
+  const ctx=cv.getContext('2d'); ctx.scale(dpr,dpr);
+  return {ctx,w,h};
+}
+
+// LINE
+(function(){
+  const {ctx,w,h}=ctxOf('line');
+  const data=[18,22,17,26,24,31,28,35,30,27,33,38], pad=24;
+  const max=40, x=i=>pad+i*(w-pad*2)/(data.length-1), y=v=>h-pad-(v/max)*(h-pad*2);
+  ctx.strokeStyle=C.grid; ctx.lineWidth=1;
+  for(let g=0;g<=4;g++){const yy=pad+g*(h-pad*2)/4;ctx.beginPath();ctx.moveTo(pad,yy);ctx.lineTo(w-pad,yy);ctx.stroke();}
+  // area
+  ctx.beginPath();ctx.moveTo(x(0),y(data[0]));data.forEach((v,i)=>ctx.lineTo(x(i),y(v)));
+  ctx.lineTo(x(data.length-1),h-pad);ctx.lineTo(x(0),h-pad);ctx.closePath();ctx.fillStyle=C.primWeak;ctx.fill();
+  // line
+  ctx.beginPath();ctx.moveTo(x(0),y(data[0]));data.forEach((v,i)=>ctx.lineTo(x(i),y(v)));
+  ctx.strokeStyle=C.primary;ctx.lineWidth=2.5;ctx.lineJoin='round';ctx.stroke();
+  // last point
+  ctx.beginPath();ctx.arc(x(data.length-1),y(data[data.length-1]),4,0,7);ctx.fillStyle=C.primary;ctx.fill();
+  ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+})();
+
+// BARS
+(function(){
+  const {ctx,w,h}=ctxOf('bars');
+  const data=[45,32,58,72,40,28,18], pad=24, max=80, peak=3;
+  const bw=(w-pad*2)/data.length*0.6, gap=(w-pad*2)/data.length;
+  ctx.strokeStyle=C.grid;ctx.lineWidth=1;
+  for(let g=0;g<=4;g++){const yy=pad+g*(h-pad*2)/4;ctx.beginPath();ctx.moveTo(pad,yy);ctx.lineTo(w-pad,yy);ctx.stroke();}
+  data.forEach((v,i)=>{
+    const bh=(v/max)*(h-pad*2), bx=pad+i*gap+(gap-bw)/2, by=h-pad-bh;
+    ctx.fillStyle=i===peak?C.accent:C.primary;
+    const r=4;ctx.beginPath();ctx.moveTo(bx,by+r);ctx.arcTo(bx,by,bx+r,by,r);
+    ctx.arcTo(bx+bw,by,bx+bw,by+r,r);ctx.lineTo(bx+bw,h-pad);ctx.lineTo(bx,h-pad);ctx.closePath();ctx.fill();
+    ctx.fillStyle=C.text3;ctx.font='11px system-ui';ctx.textAlign='center';ctx.fillText('L'+(i+1),bx+bw/2,h-pad+15);
+  });
+})();
+
+// GAUGE (donut)
+(function(){
+  const {ctx}=ctxOf('gauge'); const cx=60,cy=60,r=46,val=0.912;
+  ctx.lineWidth=12;ctx.lineCap='round';
+  ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.strokeStyle=C.grid;ctx.stroke();
+  ctx.beginPath();ctx.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+val*2*Math.PI);ctx.strokeStyle=C.primary;ctx.stroke();
+})();
+
+// SPARK
+(function(){
+  const {ctx,w,h}=ctxOf('spark'); const data=[20,24,22,28,26,34,31,38];
+  const max=40,x=i=>i*w/(data.length-1),y=v=>h-4-(v/max)*(h-8);
+  ctx.beginPath();ctx.moveTo(x(0),y(data[0]));data.forEach((v,i)=>ctx.lineTo(x(i),y(v)));
+  ctx.strokeStyle=C.primary;ctx.lineWidth=2;ctx.lineJoin='round';ctx.stroke();
+  ctx.beginPath();ctx.arc(x(data.length-1),y(data[data.length-1]),3,0,7);ctx.fillStyle=C.primary;ctx.fill();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — vitrine de layout</title>
+
+<!-- ============================================================
+     TOKENS inline (idênticos a 00-base/tokens.css) — mantém o
+     arquivo self-contained e copiável. Editar sempre nos dois.
+     ============================================================ -->
+<style>
+:root{
+  --bg:#f8fafc; --surface:#fff; --surface-2:#f1f5f9;
+  --border:#e2e8f0; --border-strong:#cbd5e1;
+  --text:#0f172a; --text-2:#475569; --text-3:#94a3b8;
+  --primary:#2563eb; --primary-strong:#1d4ed8; --primary-weak:#eff6ff;
+  --accent:#ea580c; --accent-weak:#fff7ed;
+  --success:#16a34a; --success-weak:#f0fdf4;
+  --warning:#d97706; --warning-weak:#fffbeb;
+  --danger:#dc2626;  --danger-weak:#fef2f2;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --fs-xs:12px; --fs-sm:13px; --fs-base:14px; --fs-md:16px;
+  --fs-lg:20px; --fs-xl:26px; --fs-2xl:34px;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px;
+  --sp-6:24px; --sp-8:32px; --sp-10:40px;
+  --radius-sm:6px; --radius:10px; --radius-lg:14px;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.04);
+  --shadow:0 1px 3px rgba(15,23,42,.06),0 1px 2px rgba(15,23,42,.04);
+  --shadow-md:0 4px 12px rgba(15,23,42,.08);
+}
+
+/* ---------- Reset enxuto ---------- */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--font); font-size:var(--fs-base);
+  color:var(--text-2); background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.icon{width:20px;height:20px;stroke:currentColor;fill:none;
+  stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:var(--radius-sm)}
+
+/* ---------- Shell ---------- */
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+
+/* ---------- Sidebar ---------- */
+.sidebar{
+  background:var(--surface);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;padding:var(--sp-5) var(--sp-4);gap:var(--sp-6)
+}
+.brand{display:flex;align-items:center;gap:var(--sp-3);padding:0 var(--sp-2)}
+.brand .mark{width:32px;height:32px;border-radius:var(--radius-sm);
+  background:var(--primary);display:grid;place-items:center;color:#fff}
+.brand .mark .icon{width:18px;height:18px;stroke-width:2}
+.brand b{color:var(--text);font-size:var(--fs-md);font-weight:600;letter-spacing:-.01em}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav .label{font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.06em;
+  color:var(--text-3);font-weight:600;padding:var(--sp-3) var(--sp-2) var(--sp-1)}
+.nav a{display:flex;align-items:center;gap:var(--sp-3);
+  padding:var(--sp-2) var(--sp-3);border-radius:var(--radius-sm);
+  color:var(--text-2);font-weight:500;font-size:var(--fs-base);transition:background .12s,color .12s}
+.nav a:hover{background:var(--surface-2);color:var(--text)}
+.nav a.active{background:var(--primary-weak);color:var(--primary-strong)}
+.nav a.active .icon{color:var(--primary)}
+.nav .count{margin-left:auto;font-size:var(--fs-xs);font-weight:600;
+  background:var(--surface-2);color:var(--text-2);padding:1px 7px;border-radius:999px}
+.sidebar .foot{margin-top:auto;display:flex;align-items:center;gap:var(--sp-3);
+  padding:var(--sp-2);border-top:1px solid var(--border);padding-top:var(--sp-4)}
+.avatar{width:34px;height:34px;border-radius:999px;background:var(--surface-2);
+  border:1px solid var(--border);display:grid;place-items:center;color:var(--text-2)}
+.avatar .icon{width:18px;height:18px}
+.foot .who{line-height:1.2}
+.foot .who b{display:block;color:var(--text);font-size:var(--fs-sm);font-weight:600}
+.foot .who span{font-size:var(--fs-xs);color:var(--text-3)}
+
+/* ---------- Topbar ---------- */
+.main{display:flex;flex-direction:column;min-width:0}
+.topbar{height:64px;background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:var(--sp-4);padding:0 var(--sp-6)}
+.topbar h1{font-size:var(--fs-lg);color:var(--text);font-weight:600;letter-spacing:-.01em}
+.topbar .path{color:var(--text-3);font-size:var(--fs-sm);font-weight:500}
+.search{margin-left:auto;position:relative;width:280px;max-width:38vw}
+.search .icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);
+  width:18px;color:var(--text-3)}
+.search input{width:100%;height:38px;border:1px solid var(--border-strong);
+  border-radius:var(--radius);background:var(--surface);padding:0 12px 0 38px;
+  font-size:var(--fs-sm);color:var(--text)}
+.search input::placeholder{color:var(--text-3)}
+.search input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-weak);outline:none}
+.iconbtn{width:38px;height:38px;border:1px solid var(--border);border-radius:var(--radius);
+  background:var(--surface);display:grid;place-items:center;color:var(--text-2);position:relative}
+.iconbtn:hover{background:var(--surface-2);color:var(--text)}
+.iconbtn .dot{position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:999px;
+  background:var(--danger);border:2px solid var(--surface)}
+.btn{height:38px;padding:0 var(--sp-4);border-radius:var(--radius);border:1px solid transparent;
+  font-weight:600;font-size:var(--fs-sm);display:inline-flex;align-items:center;gap:var(--sp-2)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-strong)}
+.btn-primary .icon{width:16px;stroke-width:2.25}
+
+/* ---------- Conteúdo ---------- */
+.content{padding:var(--sp-6);display:flex;flex-direction:column;gap:var(--sp-6);overflow:auto}
+.card{background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
+
+/* stat cards */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-4)}
+.stat{padding:var(--sp-5)}
+.stat .top{display:flex;align-items:center;justify-content:space-between;color:var(--text-3)}
+.stat .top .k{font-size:var(--fs-sm);font-weight:500;color:var(--text-2)}
+.stat .top .badge{width:34px;height:34px;border-radius:var(--radius);display:grid;place-items:center}
+.stat .v{font-size:var(--fs-2xl);color:var(--text);font-weight:700;
+  letter-spacing:-.02em;margin-top:var(--sp-3);line-height:1}
+.stat .delta{display:inline-flex;align-items:center;gap:4px;
+  font-size:var(--fs-xs);font-weight:600;margin-top:var(--sp-3)}
+.up{color:var(--success)} .down{color:var(--danger)}
+.delta .icon{width:14px;stroke-width:2.25}
+.stat .delta small{color:var(--text-3);font-weight:500}
+.tint-blue{background:var(--primary-weak);color:var(--primary)}
+.tint-orange{background:var(--accent-weak);color:var(--accent)}
+.tint-green{background:var(--success-weak);color:var(--success)}
+.tint-slate{background:var(--surface-2);color:var(--text-2)}
+
+/* grid principal */
+.grid{display:grid;grid-template-columns:1fr 340px;gap:var(--sp-6);align-items:start}
+.panel-head{display:flex;align-items:center;justify-content:space-between;
+  padding:var(--sp-5) var(--sp-5) var(--sp-4);border-bottom:1px solid var(--border)}
+.panel-head h2{font-size:var(--fs-md);color:var(--text);font-weight:600}
+.panel-head p{font-size:var(--fs-xs);color:var(--text-3);margin-top:2px}
+.seg{display:flex;background:var(--surface-2);border-radius:var(--radius-sm);padding:3px}
+.seg button{border:none;background:none;padding:5px 12px;
+  font-size:var(--fs-xs);font-weight:600;color:var(--text-3);border-radius:5px}
+.seg button.on{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm)}
+
+/* chart (SVG, sem dependência) */
+.chart{padding:var(--sp-5)}
+.chart svg{width:100%;height:220px;display:block}
+.legend{display:flex;gap:var(--sp-5);padding:0 var(--sp-5) var(--sp-5);font-size:var(--fs-xs);color:var(--text-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+/* insight card (semente do tema de IA) */
+.insight{padding:var(--sp-5);display:flex;flex-direction:column;gap:var(--sp-4)}
+.insight .tag{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;
+  font-size:var(--fs-xs);font-weight:600;color:var(--primary-strong);
+  background:var(--primary-weak);padding:4px 10px;border-radius:999px}
+.insight .tag .icon{width:14px}
+.insight h3{color:var(--text);font-size:var(--fs-base);font-weight:600}
+.insight p{font-size:var(--fs-sm);line-height:1.55}
+.insight p b{color:var(--text);font-weight:600}
+.insight .row{display:flex;gap:var(--sp-2);margin-top:var(--sp-1)}
+.insight .row button{flex:1;height:34px;border-radius:var(--radius-sm);font-size:var(--fs-xs);font-weight:600}
+.ghost{background:var(--surface);border:1px solid var(--border);color:var(--text-2)}
+.ghost:hover{background:var(--surface-2);color:var(--text)}
+
+/* tabela */
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
+thead th{text-align:left;font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.05em;
+  color:var(--text-3);font-weight:600;padding:var(--sp-3) var(--sp-5);
+  border-bottom:1px solid var(--border);background:var(--surface)}
+tbody td{padding:var(--sp-4) var(--sp-5);border-bottom:1px solid var(--border);color:var(--text-2)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--surface-2)}
+td .id{color:var(--text);font-weight:600}
+td .sub{color:var(--text-3);font-size:var(--fs-xs)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-xs);font-weight:600;
+  padding:3px 10px;border-radius:999px}
+.pill::before{content:"";width:6px;height:6px;border-radius:999px;background:currentColor}
+.pill.ok{color:var(--success);background:var(--success-weak)}
+.pill.warn{color:var(--warning);background:var(--warning-weak)}
+.pill.err{color:var(--danger);background:var(--danger-weak)}
+.pill.info{color:var(--primary);background:var(--primary-weak)}
+.num{font-variant-numeric:tabular-nums;color:var(--text);font-weight:600}
+
+/* responsivo simples */
+@media (max-width:1080px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .app{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .search{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     SPRITE de ícones (SVG inline, estilo linha/silhueta).
+     Coloríveis via currentColor. Zero dependência, zero emoji.
+     ============================================================ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 4-6"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 0 1-4 0v-.1a1.6 1.6 0 0 0-2.7-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0-1.1-2.7H3a2 2 0 0 1 0-4h.1a1.6 1.6 0 0 0 1.1-2.7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 2.7-1.1V3a2 2 0 0 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 0 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1Z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M7 7l10 10M17 9v8H9"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M5 12H1M23 12h-4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></symbol>
+</svg>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="mark"><svg class="icon"><use href="#i-layers"/></svg></span>
+      <b>Planta&nbsp;Intel</b>
+    </div>
+
+    <nav class="nav">
+      <div class="label">Visão geral</div>
+      <a class="active" href="#"><svg class="icon"><use href="#i-grid"/></svg> Painel</a>
+      <a href="#"><svg class="icon"><use href="#i-chart"/></svg> Indicadores</a>
+      <a href="#"><svg class="icon"><use href="#i-box"/></svg> Produção <span class="count">8</span></a>
+      <div class="label">Qualidade</div>
+      <a href="#"><svg class="icon"><use href="#i-layers"/></svg> Defeitos <span class="count">23</span></a>
+      <a href="#"><svg class="icon"><use href="#i-gear"/></svg> Configurações</a>
+    </nav>
+
+    <div class="foot">
+      <span class="avatar"><svg class="icon"><use href="#i-user"/></svg></span>
+      <span class="who"><b>Josias</b><span>Engenharia</span></span>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <header class="topbar">
+      <div>
+        <h1>Painel</h1>
+        <div class="path">Início / Visão geral</div>
+      </div>
+      <div class="search">
+        <svg class="icon"><use href="#i-search"/></svg>
+        <input type="text" placeholder="Buscar ordens, linhas, defeitos…">
+      </div>
+      <button class="iconbtn" aria-label="Notificações">
+        <svg class="icon"><use href="#i-bell"/></svg><span class="dot"></span>
+      </button>
+      <button class="btn btn-primary"><svg class="icon"><use href="#i-plus"/></svg> Nova análise</button>
+    </header>
+
+    <main class="content">
+
+      <!-- STAT CARDS -->
+      <section class="stats">
+        <div class="card stat">
+          <div class="top"><span class="k">Unidades produzidas</span>
+            <span class="badge tint-blue"><svg class="icon"><use href="#i-box"/></svg></span></div>
+          <div class="v">48.210</div>
+          <div class="delta up"><svg class="icon"><use href="#i-up"/></svg> 6,4% <small>vs. semana anterior</small></div>
+        </div>
+        <div class="card stat">
+          <div class="top"><span class="k">PPM de defeitos</span>
+            <span class="badge tint-green"><svg class="icon"><use href="#i-chart"/></svg></span></div>
+          <div class="v">312</div>
+          <div class="delta up"><svg class="icon"><use href="#i-down"/></svg> 11,0% <small>queda é positiva</small></div>
+        </div>
+        <div class="card stat">
+          <div class="top"><span class="k">Retrabalho</span>
+            <span class="badge tint-orange"><svg class="icon"><use href="#i-layers"/></svg></span></div>
+          <div class="v">1,8%</div>
+          <div class="delta down"><svg class="icon"><use href="#i-up"/></svg> 0,3% <small>vs. meta 1,5%</small></div>
+        </div>
+        <div class="card stat">
+          <div class="top"><span class="k">Disponibilidade (OEE)</span>
+            <span class="badge tint-slate"><svg class="icon"><use href="#i-gear"/></svg></span></div>
+          <div class="v">91,2%</div>
+          <div class="delta up"><svg class="icon"><use href="#i-up"/></svg> 2,1% <small>vs. semana anterior</small></div>
+        </div>
+      </section>
+
+      <!-- CHART + INSIGHT -->
+      <section class="grid">
+        <div class="card">
+          <div class="panel-head">
+            <div><h2>Defeitos por linha</h2><p>Últimos 7 dias — contagem por linha de montagem</p></div>
+            <div class="seg"><button class="on">7d</button><button>30d</button><button>Trim.</button></div>
+          </div>
+          <div class="chart">
+            <!-- Bar chart em SVG puro, cores dos tokens. Barra pico em laranja. -->
+            <svg viewBox="0 0 640 220" preserveAspectRatio="none" role="img" aria-label="Gráfico de barras de defeitos por linha">
+              <!-- gridlines -->
+              <g stroke="#e2e8f0" stroke-width="1">
+                <line x1="40" y1="20"  x2="640" y2="20"/>
+                <line x1="40" y1="65"  x2="640" y2="65"/>
+                <line x1="40" y1="110" x2="640" y2="110"/>
+                <line x1="40" y1="155" x2="640" y2="155"/>
+                <line x1="40" y1="185" x2="640" y2="185"/>
+              </g>
+              <!-- eixo y labels -->
+              <g fill="#94a3b8" font-size="11" font-family="system-ui" text-anchor="end">
+                <text x="32" y="24">80</text><text x="32" y="69">60</text>
+                <text x="32" y="114">40</text><text x="32" y="159">20</text><text x="32" y="189">0</text>
+              </g>
+              <!-- barras (7) -->
+              <g>
+                <rect x="70"  y="95"  width="46" height="90"  rx="4" fill="#2563eb"/>
+                <rect x="150" y="120" width="46" height="65"  rx="4" fill="#2563eb"/>
+                <rect x="230" y="70"  width="46" height="115" rx="4" fill="#2563eb"/>
+                <rect x="310" y="45"  width="46" height="140" rx="4" fill="#ea580c"/>
+                <rect x="390" y="105" width="46" height="80"  rx="4" fill="#2563eb"/>
+                <rect x="470" y="130" width="46" height="55"  rx="4" fill="#2563eb"/>
+                <rect x="550" y="150" width="46" height="35"  rx="4" fill="#2563eb"/>
+              </g>
+              <!-- eixo x labels -->
+              <g fill="#94a3b8" font-size="11" font-family="system-ui" text-anchor="middle">
+                <text x="93"  y="205">L1</text><text x="173" y="205">L2</text>
+                <text x="253" y="205">L3</text><text x="333" y="205">L4</text>
+                <text x="413" y="205">L5</text><text x="493" y="205">L6</text><text x="573" y="205">L7</text>
+              </g>
+            </svg>
+          </div>
+          <div class="legend">
+            <span><i style="background:#2563eb"></i> Dentro da meta</span>
+            <span><i style="background:#ea580c"></i> Acima do limite (L4)</span>
+          </div>
+        </div>
+
+        <!-- INSIGHT (prévia do tema de IA) -->
+        <div class="card insight">
+          <span class="tag"><svg class="icon"><use href="#i-spark"/></svg> Insight</span>
+          <h3>Pico de defeitos na Linha 4</h3>
+          <p>A <b>L4</b> concentrou <b>34%</b> dos defeitos da semana, puxados por solda fria após a troca de turno das 14h. O padrão se repete às terças.</p>
+          <div class="row">
+            <button class="btn-primary" style="border:none">Ver detalhe</button>
+            <button class="ghost">Dispensar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TABELA -->
+      <section class="card">
+        <div class="panel-head">
+          <div><h2>Ordens recentes</h2><p>Lotes em inspeção nas últimas horas</p></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Ordem</th><th>Linha</th><th>Unidades</th><th>Defeitos</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="id">#OP-8842</span><br><span class="sub">Galaxy A — carcaça</span></td>
+                  <td>L3</td><td class="num">2.400</td><td class="num">6</td>
+                  <td><span class="pill ok">Aprovado</span></td></tr>
+              <tr><td><span class="id">#OP-8841</span><br><span class="sub">Galaxy A — display</span></td>
+                  <td>L4</td><td class="num">2.400</td><td class="num">41</td>
+                  <td><span class="pill err">Reprovado</span></td></tr>
+              <tr><td><span class="id">#OP-8840</span><br><span class="sub">Galaxy M — placa</span></td>
+                  <td>L2</td><td class="num">1.800</td><td class="num">19</td>
+                  <td><span class="pill warn">Em revisão</span></td></tr>
+              <tr><td><span class="id">#OP-8839</span><br><span class="sub">Galaxy M — bateria</span></td>
+                  <td>L6</td><td class="num">3.100</td><td class="num">4</td>
+                  <td><span class="pill ok">Aprovado</span></td></tr>
+              <tr><td><span class="id">#OP-8838</span><br><span class="sub">Galaxy A — câmera</span></td>
+                  <td>L1</td><td class="num">2.000</td><td class="num">12</td>
+                  <td><span class="pill info">Inspecionando</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

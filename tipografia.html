@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tipografia · MAIX</title>
+<link rel="stylesheet" href="../00-base/kit.css">
+<style>
+  .specimen{font-size:64px;line-height:1;color:var(--text);font-weight:700;letter-spacing:-.03em}
+  .specimen small{display:block;font-size:var(--fs-sm);font-weight:500;color:var(--text-3);letter-spacing:0;margin-top:var(--sp-3)}
+  .scale-row{display:flex;align-items:baseline;gap:var(--sp-5);padding:var(--sp-3) 0;border-bottom:1px solid var(--border)}
+  .scale-row:last-child{border-bottom:none}
+  .scale-row .meta{width:140px;flex:0 0 auto;color:var(--text-3);font-size:var(--fs-xs);font-family:var(--mono)}
+  .scale-row .sample{color:var(--text);font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .weights{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--sp-4)}
+  .weights .w{border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp-4)}
+  .weights .w .big{font-size:32px;color:var(--text);letter-spacing:-.02em}
+  .weights .w .lbl{font-size:var(--fs-xs);color:var(--text-3);font-family:var(--mono);margin-top:6px}
+  .pairing{max-width:640px}
+  .pairing .k{font-size:var(--fs-xs);font-weight:600;color:var(--primary);text-transform:uppercase;letter-spacing:.08em}
+  .pairing h3{font-size:var(--fs-xl);color:var(--text);font-weight:700;letter-spacing:-.02em;margin:6px 0 var(--sp-3)}
+  .pairing p{color:var(--text-2);margin-bottom:var(--sp-3)}
+  .nums{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4)}
+  .nums .col{border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp-4)}
+  .nums .col h4{font-size:var(--fs-sm);color:var(--text);margin-bottom:var(--sp-3)}
+  .nums table{width:100%;font-size:var(--fs-md);color:var(--text)}
+  .nums td{padding:3px 0}
+  .nums td:last-child{text-align:right;font-weight:600}
+  .tab td:last-child{font-variant-numeric:tabular-nums}
+  .nums .note{font-size:var(--fs-xs);color:var(--text-3);margin-top:var(--sp-3)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="mark"><svg class="icon"><use href="#i-layers"/></svg></span>MAIX<small>Mobile AI eXperience</small></a>
+  <div class="sep"></div><span class="page">Tipografia</span>
+  <a class="back" href="../index.html"><svg class="icon"><use href="#i-back"/></svg> Biblioteca</a>
+</header>
+
+<div class="wrap">
+  <div class="lede"><div class="eyebrow">Fundação</div>
+    <h1>Tipografia</h1>
+    <p>Uma pilha de fontes do sistema — carrega instantâneo, funciona offline e já tem cara limpa.
+       O que dá personalidade é a escala e o peso, não uma fonte decorativa.</p></div>
+
+  <section class="section">
+    <header><h2>A fonte</h2><p><code>system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial</code> — zero download.</p></header>
+    <div class="demo">
+      <div class="specimen">Ag<small>Segoe UI no Windows, San Francisco no Mac, Roboto no Android — sempre nativa.</small></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <header><h2>Escala</h2><p>Poucos tamanhos, bem definidos. Cada token tem um trabalho.</p></header>
+    <div class="demo">
+      <div class="scale-row"><span class="meta">--fs-3xl · 46</span><span class="sample" style="font-size:46px">Título de página</span></div>
+      <div class="scale-row"><span class="meta">--fs-2xl · 34</span><span class="sample" style="font-size:34px">Número de destaque</span></div>
+      <div class="scale-row"><span class="meta">--fs-xl · 26</span><span class="sample" style="font-size:26px">Cabeçalho de seção</span></div>
+      <div class="scale-row"><span class="meta">--fs-lg · 20</span><span class="sample" style="font-size:20px">Título de card</span></div>
+      <div class="scale-row"><span class="meta">--fs-md · 16</span><span class="sample" style="font-size:16px">Subtítulo / rótulo forte</span></div>
+      <div class="scale-row"><span class="meta">--fs-base · 14</span><span class="sample" style="font-size:14px;font-weight:400">Corpo de texto padrão da interface</span></div>
+      <div class="scale-row"><span class="meta">--fs-sm · 13</span><span class="sample" style="font-size:13px;font-weight:400;color:var(--text-2)">Texto secundário e células de tabela</span></div>
+      <div class="scale-row"><span class="meta">--fs-xs · 12</span><span class="sample" style="font-size:12px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em">Rótulo / eyebrow</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <header><h2>Pesos</h2><p>Quatro pesos cobrem tudo. Títulos em 600–700, corpo em 400.</p></header>
+    <div class="demo">
+      <div class="weights">
+        <div class="w"><div class="big" style="font-weight:400">Aa</div><div class="lbl">400 · normal</div></div>
+        <div class="w"><div class="big" style="font-weight:500">Aa</div><div class="lbl">500 · medium</div></div>
+        <div class="w"><div class="big" style="font-weight:600">Aa</div><div class="lbl">600 · semibold</div></div>
+        <div class="w"><div class="big" style="font-weight:700">Aa</div><div class="lbl">700 · bold</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <header><h2>Pareamento</h2><p>Mesma família, hierarquia por tamanho e peso. Simples e legível.</p></header>
+    <div class="demo">
+      <div class="pairing">
+        <div class="k">Relatório</div>
+        <h3>Como ler o índice de defeitos por linha</h3>
+        <p>O corpo usa peso 400 e 1,5 de altura de linha para conforto de leitura. Os títulos ganham peso 700
+           e espaçamento negativo sutil para parecerem intencionais, não inflados.</p>
+        <p>Quando um dado precisa de ênfase, ele vira <b>negrito no texto</b> — não uma cor nova. Cor a gente
+           reserva para status e ações.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <header><h2>Números tabulares</h2><p>Em tabelas e dashboards, use <code>font-variant-numeric: tabular-nums</code> para os dígitos alinharem.</p></header>
+    <div class="demo">
+      <div class="nums">
+        <div class="col"><h4>Proporcional (desalinha)</h4>
+          <table><tr><td>Linha 3</td><td>1.284</td></tr><tr><td>Linha 4</td><td>982</td></tr><tr><td>Linha 5</td><td>1.117</td></tr></table>
+          <div class="note">Repare como a coluna da direita "dança".</div></div>
+        <div class="col"><h4>Tabular (alinha)</h4>
+          <table class="tab"><tr><td>Linha 3</td><td>1.284</td></tr><tr><td>Linha 4</td><td>982</td></tr><tr><td>Linha 5</td><td>1.117</td></tr></table>
+          <div class="note">Cada dígito ocupa a mesma largura.</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>
